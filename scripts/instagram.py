@@ -4,6 +4,7 @@ Prestige Kitchen & Co - Instagram automation, run by GitHub Actions.
 
     python3 scripts/instagram.py post [--dry-run]   publish every post in posts/ whose time has come
     python3 scripts/instagram.py report             write the weekly stats report to reports/
+    python3 scripts/instagram.py stats              save today's numbers to stats/ for the dashboard
     python3 scripts/instagram.py check              check that the token works
 
 Posts
@@ -361,6 +362,39 @@ def competitor_section(since):
     return L
 
 
+def cmd_stats():
+    """Daily snapshot for the dashboard: account totals, yesterday's account insights,
+    per-post lifetime numbers and today's live Stories (their numbers vanish after 24h)."""
+    now = datetime.now(IST)
+    day_end = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    day_start = day_end - timedelta(days=1)
+    acct = http("GET", IG_ID, {"fields": "username,followers_count,follows_count,media_count"})
+    snap = {"date": str(now.date()), "taken_at": now.isoformat(timespec="minutes"),
+            "followers": acct.get("followers_count"), "following": acct.get("follows_count"),
+            "posts": acct.get("media_count"), "yesterday": account_totals(day_start, day_end), "media": [], "stories": []}
+    for m in http("GET", IG_ID + "/media", {"fields": "id,caption,media_product_type,timestamp,permalink,"
+                                                     "like_count,comments_count", "limit": 50}).get("data", []):
+        is_reel = m.get("media_product_type") == "REELS"
+        ins = insights(m["id"], ["views", "reach", "saved", "shares", "total_interactions"] +
+                       (["ig_reels_avg_watch_time", "reels_skip_rate"] if is_reel else []))
+        snap["media"].append({"id": m["id"], "title": (m.get("caption") or "").split("\n")[0][:80],
+                              "type": (m.get("media_product_type") or "").lower(), "time": m["timestamp"],
+                              "link": m.get("permalink"), "likes": m.get("like_count"),
+                              "comments": m.get("comments_count"), **ins})
+    try:
+        for st in http("GET", IG_ID + "/stories", {"fields": "id,timestamp,permalink"}).get("data", []):
+            snap["stories"].append({"id": st["id"], "time": st["timestamp"],
+                                    **insights(st["id"], ["views", "reach", "replies", "navigation", "link_clicks",
+                                                          "shares", "total_interactions"])})
+    except RuntimeError as e:
+        snap["stories_error"] = str(e)[:200]
+    out = os.path.join(ROOT, "stats")
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "%s.json" % now.date()), "w", encoding="utf-8") as f:
+        json.dump(snap, f, ensure_ascii=False, indent=1)
+    log("stats saved: %s followers, %d posts, %d live stories" % (snap["followers"], len(snap["media"]), len(snap["stories"])))
+
+
 def cmd_check():
     a = http("GET", IG_ID, {"fields": "id,username,media_count,followers_count"})
     log("token works: @%s, %s posts, %s followers" % (a.get("username"), a.get("media_count"), a.get("followers_count")))
@@ -374,6 +408,8 @@ if __name__ == "__main__":
         cmd_post("--dry-run" in sys.argv)
     elif cmd == "report":
         cmd_report()
+    elif cmd == "stats":
+        cmd_stats()
     elif cmd == "check":
         cmd_check()
     else:
