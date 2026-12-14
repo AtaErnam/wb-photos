@@ -15,7 +15,9 @@ Reels go out as **Trial Reels** by default (shown to non-followers first, shared
 
 After publishing, the bot commits `posted.json` into the folder, so nothing is posted twice. It also checks Instagram for a post with the same caption before publishing.
 
-**Weekly report**: every Monday at 09:00 the bot writes `reports/YYYY-MM-DD.md` and opens it as a GitHub issue, which GitHub emails to you.
+**Stories**: `stories/YYYY-MM-DD_HHMM_name` folders work the same way, with one `.jpg` (1080×1920) or `.mp4`. No caption is needed. Stickers such as links, polls and music can't be added through the API, so add them by hand in the app if you want them.
+
+**Weekly report**: every Monday at 09:00 the bot writes `reports/YYYY-MM-DD.md` and opens it as a GitHub issue, which GitHub emails to you. It includes a competitor watch: the accounts listed under `competitors` in `instagram.json` (they must be Business or Creator accounts), with their follower counts and their best posts of the week.
 
 **Run by hand**: Actions → Instagram → Run workflow → `check` (token works?), `post-dry-run`, `post`, or `report`.
 

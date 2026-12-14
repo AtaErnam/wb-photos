@@ -3,5 +3,12 @@
   "api_version": "v25.0",
   "repo": "AtaErnam/wb-photos",
   "branch": "main",
-  "reels_as_trial": "SS_PERFORMANCE"
+  "reels_as_trial": "SS_PERFORMANCE",
+  "competitors": [
+    "kutahyaporselen",
+    "karacahome",
+    "pasabahce",
+    "englishhome",
+    "madamecoco"
+  ]
 }

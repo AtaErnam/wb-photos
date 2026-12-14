@@ -24,6 +24,7 @@ from datetime import datetime, timedelta, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG = json.load(open(os.path.join(ROOT, "instagram.json"), encoding="utf-8"))
 POSTS = os.path.join(ROOT, "posts")
+STORIES = os.path.join(ROOT, "stories")
 REPORTS = os.path.join(ROOT, "reports")
 API = "https://graph.facebook.com/" + CONFIG["api_version"]
 IG_ID = CONFIG["ig_user_id"]
@@ -96,6 +97,12 @@ def create_reel(url, caption, trial):
 
 
 def publish(kind, urls, caption, opts):
+    if kind == "story":
+        u = urls[0]
+        key = "video_url" if u.lower().endswith((".mp4", ".mov")) else "image_url"
+        cid = http("POST", IG_ID + "/media", {"media_type": "STORIES", key: u})["id"]
+        wait_ready(cid)
+        return http("POST", IG_ID + "/media_publish", {"creation_id": cid})["id"], kind
     if kind == "reel":
         trial = opts.get("trial", CONFIG.get("reels_as_trial"))
         if trial is True:
@@ -134,8 +141,10 @@ def already_on_instagram(caption, since):
 
 def due_posts():
     now = datetime.now(IST)
-    for name in sorted(os.listdir(POSTS)):
-        d = os.path.join(POSTS, name)
+    folders = [(n, os.path.join(POSTS, n)) for n in os.listdir(POSTS)]
+    if os.path.isdir(STORIES):
+        folders += [(n, os.path.join(STORIES, n)) for n in os.listdir(STORIES)]
+    for name, d in sorted(folders):
         if not os.path.isdir(d) or name.startswith((".", "_")) or os.path.exists(os.path.join(d, "posted.json")):
             continue
         try:
@@ -156,7 +165,10 @@ def cmd_post(dry):
         caption = open(os.path.join(d, "caption.txt"), encoding="utf-8").read().strip() \
             if "caption.txt" in files else ""
         opts = json.load(open(os.path.join(d, "post.json"))) if "post.json" in files else {}
-        if vids:
+        is_story = os.path.dirname(d) == STORIES
+        if is_story and (vids or imgs):
+            kind, media = "story", (vids or imgs)[:1]
+        elif vids:
             kind, media = "reel", vids[:1]
         elif len(imgs) == 1:
             kind, media = "image", imgs
@@ -165,7 +177,8 @@ def cmd_post(dry):
         else:
             log("%s: no media found, skipped" % name)
             continue
-        urls = [RAW_BASE + urllib.parse.quote("posts/%s/%s" % (name, f)) for f in media]
+        urls = [RAW_BASE + urllib.parse.quote("%s/%s/%s" % (os.path.basename(os.path.dirname(d)), name, f))
+                for f in media]
         log("%s: posting %s (%d file%s)%s" % (name, kind, len(media), "" if len(media) == 1 else "s",
                                                " [dry run]" if dry else ""))
         if dry:
@@ -173,7 +186,8 @@ def cmd_post(dry):
                 log("   would use " + u)
             continue
         try:
-            existing = already_on_instagram(caption, when - timedelta(hours=12)) if caption else None
+            existing = already_on_instagram(caption, when - timedelta(hours=12)) \
+                if caption and kind != "story" else None
             if existing:
                 media_id, kind = existing, kind + " (found already published)"
             else:
@@ -290,6 +304,8 @@ def cmd_report():
     else:
         L.append("No posts in the last 7 days.")
 
+    L += competitor_section(since)
+
     upcoming = [n for n in sorted(os.listdir(POSTS))
                 if os.path.isdir(os.path.join(POSTS, n)) and not os.path.exists(os.path.join(POSTS, n, "posted.json"))]
     L += ["", "## Scheduled", "", ("%d post(s) queued, last one %s." % (len(upcoming), upcoming[-1][:10]))
@@ -302,6 +318,47 @@ def cmd_report():
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
             f.write("report=%s\n" % os.path.relpath(path, ROOT))
+
+
+def competitor_section(since):
+    """Public stats of similar shops via Business Discovery (only works for Business/Creator accounts)."""
+    names = CONFIG.get("competitors") or []
+    if not names:
+        return []
+    fields = ("business_discovery.username(%s){username,followers_count,media_count,"
+              "media.limit(25){caption,like_count,comments_count,timestamp,permalink,media_product_type,view_count}}")
+    rows, missing, posts = [], [], []
+    for n in names:
+        try:
+            bd = http("GET", IG_ID, {"fields": fields % n}).get("business_discovery", {})
+        except RuntimeError:
+            missing.append(n)
+            continue
+        week = []
+        for m in bd.get("media", {}).get("data", []):
+            ts = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+            if ts >= since:
+                eng = (m.get("like_count") or 0) + (m.get("comments_count") or 0)
+                week.append((eng, m))
+                posts.append((eng, n, m))
+        avg = sum(e for e, _ in week) / len(week) if week else 0
+        rows.append((n, bd.get("followers_count"), len(week), round(avg)))
+    L = ["", "## Competitor watch", ""]
+    if rows:
+        L += ["| Account | Followers | Posts this week | Avg likes+comments |", "|---|---|---|---|"]
+        L += ["| [@%s](https://instagram.com/%s) | %s | %s | %s |" % (n, n, f, c, a) for n, f, c, a in rows]
+    if posts:
+        L += ["", "**Their best posts this week** (copy the format, not the content):", ""]
+        for eng, n, m in sorted(posts, key=lambda x: x[0], reverse=True)[:5]:
+            views = (", %s views" % m["view_count"]) if m.get("view_count") else ""
+            L.append("- @%s, %s: %s likes+comments%s. [%s](%s)" % (
+                n, (m.get("media_product_type") or "").lower(), eng, views,
+                ((m.get("caption") or "").split("\n")[0][:70] or "(no caption)").replace("[", "(").replace("]", ")"),
+                m.get("permalink")))
+    if missing:
+        L += ["", "_Could not read: %s (not found, or not a business account). Edit `competitors` in "
+              "instagram.json._" % ", ".join("@" + m for m in missing)]
+    return L
 
 
 def cmd_check():
