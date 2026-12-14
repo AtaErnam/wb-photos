@@ -4,12 +4,13 @@ on:
   schedule:
     - cron: "*/15 * * * *"   # publish posts that are due
     - cron: "0 6 * * 1"      # weekly report, Monday 09:00 Istanbul
+    - cron: "45 4 * * *"     # daily stats snapshot for the dashboard, 07:45 Istanbul
   workflow_dispatch:
     inputs:
       task:
         description: "What to run"
         type: choice
-        options: [post, post-dry-run, check, report]
+        options: [post, post-dry-run, check, report, stats]
         default: post-dry-run
 
 # never run two Instagram jobs at once (prevents double posting)
@@ -33,6 +34,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then t="${{ inputs.task }}";
           elif [ "${{ github.event.schedule }}" = "0 6 * * 1" ]; then t=report;
+          elif [ "${{ github.event.schedule }}" = "45 4 * * *" ]; then t=stats;
           else t=post; fi
           echo "task=$t" >> "$GITHUB_OUTPUT"
 
@@ -46,14 +48,15 @@ jobs:
             post-dry-run) python3 scripts/instagram.py post --dry-run ;;
             check)        python3 scripts/instagram.py check ;;
             report)       python3 scripts/instagram.py report ;;
+            stats)        python3 scripts/instagram.py stats ;;
           esac
 
       - name: Save what was posted
-        if: always() && (steps.task.outputs.task == 'post' || steps.task.outputs.task == 'report')
+        if: always() && (steps.task.outputs.task == 'post' || steps.task.outputs.task == 'report' || steps.task.outputs.task == 'stats')
         run: |
           git config user.name "instagram-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for d in posts stories reports; do if [ -e "$d" ]; then git add "$d"; fi; done
+          for d in posts stories reports stats; do if [ -e "$d" ]; then git add "$d"; fi; done
           if git diff --cached --quiet; then exit 0; fi
           git commit -q -m "instagram: ${{ steps.task.outputs.task }} $(date -u +%F_%H%M)"
           for i in 1 2 3 4 5; do
