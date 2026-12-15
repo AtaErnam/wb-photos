@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "*/15 * * * *"   # publish posts that are due
     - cron: "0 6 * * 1"      # weekly report, Monday 09:00 Istanbul
-    - cron: "45 4 * * *"     # daily stats snapshot for the dashboard, 07:45 Istanbul
+    - cron: "52 4 * * *"     # daily stats snapshot for the dashboard, 07:52 Istanbul (off the :45 post run)
   workflow_dispatch:
     inputs:
       task:
@@ -34,7 +34,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then t="${{ inputs.task }}";
           elif [ "${{ github.event.schedule }}" = "0 6 * * 1" ]; then t=report;
-          elif [ "${{ github.event.schedule }}" = "45 4 * * *" ]; then t=stats;
+          elif [ "${{ github.event.schedule }}" = "52 4 * * *" ]; then t=stats;
           else t=post; fi
           echo "task=$t" >> "$GITHUB_OUTPUT"
 
