@@ -19,6 +19,8 @@ After publishing, the bot commits `posted.json` into the folder, so nothing is p
 
 **Weekly report**: every Monday at 09:00 the bot writes `reports/YYYY-MM-DD.md` and opens it as a GitHub issue, which GitHub emails to you. It includes a competitor watch: the accounts listed under `competitors` in `instagram.json` (they must be Business or Creator accounts), with their follower counts and their best posts of the week.
 
-**Run by hand**: Actions → Instagram → Run workflow → `check` (token works?), `post-dry-run`, `post`, or `report`.
+**Daily stats**: every morning around 07:50 the bot saves `stats/YYYY-MM-DD.json` (followers, yesterday's reach and views, each post's and live story's numbers) for the Instagram dashboard. If GitHub skips that scheduled run, the next post run takes the snapshot instead.
+
+**Run by hand**: Actions → Instagram → Run workflow → `check` (token works?), `post-dry-run`, `post`, `report`, or `stats`.
 
 **Secret**: the Instagram access token is the repository secret `IG_TOKEN`. It is never stored in the repo.

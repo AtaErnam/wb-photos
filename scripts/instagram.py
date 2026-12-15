@@ -395,6 +395,19 @@ def cmd_stats():
     log("stats saved: %s followers, %d posts, %d live stories" % (snap["followers"], len(snap["media"]), len(snap["stories"])))
 
 
+def stats_catch_up():
+    """GitHub sometimes delays or drops scheduled runs. If today's 07:45 snapshot is missing,
+    the next post run takes it, so the dashboard never skips a day."""
+    now = datetime.now(IST)
+    if (now.hour, now.minute) < (7, 45) or os.path.exists(os.path.join(ROOT, "stats", "%s.json" % now.date())):
+        return
+    log("today's stats snapshot is missing, taking it now")
+    try:
+        cmd_stats()
+    except Exception as e:
+        log("stats catch-up FAILED - %s (will retry on the next run)" % e)
+
+
 def cmd_check():
     a = http("GET", IG_ID, {"fields": "id,username,media_count,followers_count"})
     log("token works: @%s, %s posts, %s followers" % (a.get("username"), a.get("media_count"), a.get("followers_count")))
@@ -405,6 +418,8 @@ def cmd_check():
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "post"
     if cmd == "post":
+        if "--dry-run" not in sys.argv:
+            stats_catch_up()
         cmd_post("--dry-run" in sys.argv)
     elif cmd == "report":
         cmd_report()
