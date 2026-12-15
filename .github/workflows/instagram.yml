@@ -5,6 +5,9 @@ on:
     - cron: "*/15 * * * *"   # publish posts that are due
     - cron: "0 6 * * 1"      # weekly report, Monday 09:00 Istanbul
     - cron: "52 4 * * *"     # daily stats snapshot for the dashboard, 07:52 Istanbul (off the :45 post run)
+  push:
+    branches: [main]
+    paths: [".github/run-task"]   # Claude starts a task by committing its name to this file
   workflow_dispatch:
     inputs:
       task:
@@ -33,9 +36,11 @@ jobs:
         id: task
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then t="${{ inputs.task }}";
+          elif [ "${{ github.event_name }}" = "push" ]; then t="$(head -n1 .github/run-task | tr -d ' \r')";
           elif [ "${{ github.event.schedule }}" = "0 6 * * 1" ]; then t=report;
           elif [ "${{ github.event.schedule }}" = "52 4 * * *" ]; then t=stats;
           else t=post; fi
+          case "$t" in post|post-dry-run|check|report|stats) ;; *) echo "unknown task: $t"; exit 1 ;; esac
           echo "task=$t" >> "$GITHUB_OUTPUT"
 
       - name: Run

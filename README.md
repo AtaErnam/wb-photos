@@ -21,6 +21,6 @@ After publishing, the bot commits `posted.json` into the folder, so nothing is p
 
 **Daily stats**: every morning around 07:50 the bot saves `stats/YYYY-MM-DD.json` (followers, yesterday's reach and views, each post's and live story's numbers) for the Instagram dashboard. If GitHub skips that scheduled run, the next post run takes the snapshot instead.
 
-**Run by hand**: Actions → Instagram → Run workflow → `check` (token works?), `post-dry-run`, `post`, `report`, or `stats`.
+**Run by hand**: Actions → Instagram → Run workflow → `check` (token works?), `post-dry-run`, `post`, `report`, or `stats`. Claude can start the same tasks by committing the task name to `.github/run-task`.
 
 **Secret**: the Instagram access token is the repository secret `IG_TOKEN`. It is never stored in the repo.
