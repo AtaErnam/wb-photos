@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "taken_at": "2026-12-16T10:06+03:00",
+ "taken_at": "2026-12-16T18:40+03:00",
  "followers": 0,
  "following": 0,
  "posts": 2,
@@ -14,7 +14,7 @@
    "link": "https://www.instagram.com/reel/Dg-4wtOuESQ/",
    "likes": 0,
    "comments": 0,
-   "error": "HTTP 400 on 18077315354771841/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ATPdp0BZcbJV5uNutvjhCxe\"}}"
+   "error": "HTTP 400 on 18077315354771841/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Afq4VOeq5SFTEm9tHOiCNap\"}}"
   },
   {
    "id": "17916334635577961",
@@ -24,14 +24,19 @@
    "link": "https://www.instagram.com/reel/Dg53Olqhge0/",
    "likes": 4,
    "comments": 0,
-   "error": "HTTP 400 on 17916334635577961/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AehCQmkqO8KD0-fyt8JVRt0\"}}"
+   "error": "HTTP 400 on 17916334635577961/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AX6kEsWIpb2HNgaUra-g5BM\"}}"
   }
  ],
  "stories": [
   {
+   "id": "18115237184238602",
+   "time": "2026-12-16T09:32:09+0000",
+   "error": "HTTP 400 on 18115237184238602/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A7p8Bd9Fz-CdwxVZiltJF6S\"}}"
+  },
+  {
    "id": "18114981050243507",
    "time": "2026-12-15T20:26:43+0000",
-   "error": "HTTP 400 on 18114981050243507/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AhFY4yTOf4xxr6Ji0vmGQC_\"}}"
+   "error": "HTTP 400 on 18114981050243507/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AnNa021pI2Ihme-S9zTxJzV\"}}"
   }
  ]
 }
