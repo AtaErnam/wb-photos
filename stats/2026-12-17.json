@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-17",
+ "taken_at": "2026-12-17T12:32+03:00",
+ "followers": 2,
+ "following": 0,
+ "posts": 3,
+ "yesterday": {},
+ "media": [
+  {
+   "id": "18131613775907993",
+   "title": "Pazar sofrası kurulurken… 🧡 Turuncu ve geometrinin buluştuğu, her gün kullanılac",
+   "type": "reels",
+   "time": "2026-12-16T17:03:12+0000",
+   "link": "https://www.instagram.com/reel/DhBGB7_BqMm/",
+   "likes": 1,
+   "comments": 0,
+   "error": "HTTP 400 on 18131613775907993/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AEMMLrGawoSsKr6akca-yYx\"}}"
+  },
+  {
+   "id": "18077315354771841",
+   "title": "Klasik desen, altın yaldız, köpüğü bol bir Türk kahvesi. Bazı alışkanlıklar asla",
+   "type": "reels",
+   "time": "2026-12-15T20:28:45+0000",
+   "link": "https://www.instagram.com/reel/Dg-4wtOuESQ/",
+   "likes": 1,
+   "comments": 0,
+   "error": "HTTP 400 on 18077315354771841/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AtlhNLDw7JRVfSqyQ9wgJOc\"}}"
+  },
+  {
+   "id": "17916334635577961",
+   "title": "Bir fincan kahvenin 40 yıl hatırı vardır… ama o fincan güzelse, hatırı hiç bitme",
+   "type": "reels",
+   "time": "2026-12-13T21:39:08+0000",
+   "link": "https://www.instagram.com/reel/Dg53Olqhge0/",
+   "likes": 4,
+   "comments": 0,
+   "error": "HTTP 400 on 17916334635577961/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ay4UY47LpVf9H6acW-Ohhnr\"}}"
+  }
+ ],
+ "stories": []
+}
