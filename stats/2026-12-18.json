@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-18",
+ "taken_at": "2026-12-18T09:14+03:00",
+ "followers": 2,
+ "following": 0,
+ "posts": 4,
+ "yesterday": {},
+ "media": [
+  {
+   "id": "18113480102349677",
+   "title": "Kış akşamları, mum ışığı, sıcacık bir çorba ve sevdiklerin. 🕯️❄️",
+   "type": "feed",
+   "time": "2026-12-17T17:02:12+0000",
+   "link": "https://www.instagram.com/p/DhDqxBPDod1/",
+   "likes": 1,
+   "comments": 0,
+   "error": "HTTP 400 on 18113480102349677/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AVq3tj6gXHS1KKxMJWwb5ct\"}}"
+  },
+  {
+   "id": "18131613775907993",
+   "title": "Pazar sofrası kurulurken… 🧡 Turuncu ve geometrinin buluştuğu, her gün kullanılac",
+   "type": "reels",
+   "time": "2026-12-16T17:03:12+0000",
+   "link": "https://www.instagram.com/reel/DhBGB7_BqMm/",
+   "likes": 1,
+   "comments": 0,
+   "error": "HTTP 400 on 18131613775907993/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A-YDIRP8hpF5c1T_ph5wQ2f\"}}"
+  },
+  {
+   "id": "18077315354771841",
+   "title": "Klasik desen, altın yaldız, köpüğü bol bir Türk kahvesi. Bazı alışkanlıklar asla",
+   "type": "reels",
+   "time": "2026-12-15T20:28:45+0000",
+   "link": "https://www.instagram.com/reel/Dg-4wtOuESQ/",
+   "likes": 1,
+   "comments": 0,
+   "error": "HTTP 400 on 18077315354771841/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AOhXiwu9GqEr4kz-GAjNGoq\"}}"
+  },
+  {
+   "id": "17916334635577961",
+   "title": "Bir fincan kahvenin 40 yıl hatırı vardır… ama o fincan güzelse, hatırı hiç bitme",
+   "type": "reels",
+   "time": "2026-12-13T21:39:08+0000",
+   "link": "https://www.instagram.com/reel/Dg53Olqhge0/",
+   "likes": 4,
+   "comments": 0,
+   "error": "HTTP 400 on 17916334635577961/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A1O69uvl_fdyxaYk5OsbAWN\"}}"
+  }
+ ],
+ "stories": [
+  {
+   "id": "17871642594695821",
+   "time": "2026-12-17T09:32:16+0000",
+   "error": "HTTP 400 on 17871642594695821/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AMFwZ4FHv2h50J_Pu4Rh-11\"}}"
+  }
+ ]
+}
