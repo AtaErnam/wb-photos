@@ -44,6 +44,39 @@ def token():
     return t
 
 
+def setup_api():
+    """Accept both kinds of token Meta hands out today:
+    * Facebook-login tokens (start with EAA) work on graph.facebook.com with the account id in instagram.json;
+    * Instagram-login tokens (start with IG, from the app's "API setup with Instagram login")
+      only work on graph.instagram.com, and the account id comes from /me."""
+    global API, IG_ID
+    if token().startswith("IG"):
+        API = "https://graph.instagram.com/" + CONFIG["api_version"]
+        me = http("GET", "me", {"fields": "user_id,username"})
+        IG_ID = str(me.get("user_id") or me["id"])
+        log("using an Instagram-login token for @%s" % me.get("username"))
+
+
+def diagnose():
+    """Explain a token that can't reach the account, without printing the token."""
+    t = token()
+    log("token type: %s" % ("Instagram login (IG...)" if t.startswith("IG") else
+                             "Facebook login (EAA...)" if t.startswith("EAA") else "unknown (%d chars)" % len(t)))
+    try:
+        dbg = http("GET", "debug_token", {"input_token": t}).get("data", {})
+        log("token valid: %s, expires: %s, permissions: %s" % (
+            dbg.get("is_valid"), dbg.get("expires_at"), ", ".join(dbg.get("scopes", []))))
+    except Exception as e:
+        log("could not read token details: %s" % str(e)[:200])
+    try:
+        pages = http("GET", "me/accounts", {"fields": "name,instagram_business_account"}).get("data", [])
+        log("Facebook pages this token can see: %s" % (", ".join(
+            "%s (instagram %s)" % (p.get("name"), (p.get("instagram_business_account") or {}).get("id", "none"))
+            for p in pages) or "none"))
+    except Exception as e:
+        log("could not list pages: %s" % str(e)[:200])
+
+
 def http(method, path, params):
     params = dict(params, access_token=token())
     url = path if path.startswith("http") else API + "/" + path
@@ -409,6 +442,12 @@ def stats_catch_up():
 
 
 def cmd_check():
+    try:
+        a = http("GET", IG_ID, {"fields": "id,username,media_count,followers_count"})
+    except RuntimeError as e:
+        log("token can NOT reach account %s: %s" % (IG_ID, str(e)[:200]))
+        diagnose()
+        sys.exit(1)
     a = http("GET", IG_ID, {"fields": "id,username,media_count,followers_count"})
     log("token works: @%s, %s posts, %s followers" % (a.get("username"), a.get("media_count"), a.get("followers_count")))
     lim = http("GET", IG_ID + "/content_publishing_limit", {"fields": "config,quota_usage"}).get("data", [{}])[0]
@@ -417,6 +456,8 @@ def cmd_check():
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "post"
+    if cmd in ("post", "report", "stats", "check") and not (cmd == "post" and "--dry-run" in sys.argv):
+        setup_api()
     if cmd == "post":
         if "--dry-run" not in sys.argv:
             stats_catch_up()
