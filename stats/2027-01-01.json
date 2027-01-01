@@ -1,6 +1,6 @@
 {
  "date": "2027-01-01",
- "taken_at": "2027-01-01T10:57+03:00",
+ "taken_at": "2027-01-01T16:15+03:00",
  "followers": 4,
  "following": 0,
  "posts": 20,
@@ -14,7 +14,7 @@
    "link": "https://www.instagram.com/p/Dhnt53YDUm1/",
    "likes": 2,
    "comments": 0,
-   "error": "HTTP 400 on 17930349474448190/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Aop0oL5qNoJy7jEztmUSTQf\"}}"
+   "error": "HTTP 400 on 17930349474448190/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ATvCTWsQj6DDERM5bJtPNTI\"}}"
   },
   {
    "id": "17902132686415275",
@@ -24,7 +24,7 @@
    "link": "https://www.instagram.com/reel/Dhm6aneP1aA/",
    "likes": 1,
    "comments": 0,
-   "error": "HTTP 400 on 17902132686415275/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AxDKJGBR4lQwoLn3El7ZtMO\"}}"
+   "error": "HTTP 400 on 17902132686415275/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AGCSVCbxeM9SuLtk6KWhUOA\"}}"
   },
   {
    "id": "18348647431257282",
@@ -34,7 +34,7 @@
    "link": "https://www.instagram.com/reel/DhlJHmTyZVC/",
    "likes": 2,
    "comments": 0,
-   "error": "HTTP 400 on 18348647431257282/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AHIFg_h1otMaU9QXGAXdiBI\"}}"
+   "error": "HTTP 400 on 18348647431257282/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AB9Z3-MTciNBsZ617gPaahC\"}}"
   },
   {
    "id": "17923487634493586",
@@ -44,7 +44,7 @@
    "link": "https://www.instagram.com/reel/DhkVoGkBWi7/",
    "likes": 2,
    "comments": 0,
-   "error": "HTTP 400 on 17923487634493586/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ab0_IROODrxk3qODOIQr01Q\"}}"
+   "error": "HTTP 400 on 17923487634493586/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ASVHSH2keRCNPp4sdaK5mgZ\"}}"
   },
   {
    "id": "18125601227062690",
@@ -54,7 +54,7 @@
    "link": "https://www.instagram.com/p/DhikTc_lLon/",
    "likes": 2,
    "comments": 0,
-   "error": "HTTP 400 on 18125601227062690/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AINhl74rR2lDC8CYS3AyxSV\"}}"
+   "error": "HTTP 400 on 18125601227062690/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AleFu_X06NXrq8VV6Kb-WV_\"}}"
   },
   {
    "id": "18103785248411959",
@@ -64,7 +64,7 @@
    "link": "https://www.instagram.com/p/Dhhw3JBGBmb/",
    "likes": 2,
    "comments": 0,
-   "error": "HTTP 400 on 18103785248411959/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AMiGdnaU8UWO7G3WBQnz9h_\"}}"
+   "error": "HTTP 400 on 18103785248411959/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AWkyuiB_srsqc3WH2g4UADU\"}}"
   },
   {
    "id": "18142536085633270",
@@ -74,7 +74,7 @@
    "link": "https://www.instagram.com/p/DhW_Vsmitdn/",
    "likes": 2,
    "comments": 0,
-   "error": "HTTP 400 on 18142536085633270/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AuJlL_lP3RQW89t46STJfdp\"}}"
+   "error": "HTTP 400 on 18142536085633270/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A7M3x6WPX4SZt7bpt-xFC0_\"}}"
   },
   {
    "id": "18160302274536318",
@@ -84,7 +84,7 @@
    "link": "https://www.instagram.com/p/DhW-_D5CjPa/",
    "likes": 2,
    "comments": 0,
-   "error": "HTTP 400 on 18160302274536318/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AB2pPmlWRQ8Lt1JW5IEzZf2\"}}"
+   "error": "HTTP 400 on 18160302274536318/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AYiwcLeEmjkS8RhzmOmobLM\"}}"
   },
   {
    "id": "18143574412655554",
@@ -94,7 +94,7 @@
    "link": "https://www.instagram.com/p/DhW-6pOiqdv/",
    "likes": 2,
    "comments": 0,
-   "error": "HTTP 400 on 18143574412655554/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AhjRlo56rWX-VhwxleURHuc\"}}"
+   "error": "HTTP 400 on 18143574412655554/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ANAesmz4kQHynfQuDpJdGiT\"}}"
   },
   {
    "id": "18034174271919537",
@@ -104,7 +104,7 @@
    "link": "https://www.instagram.com/p/DhW-2cDCqOA/",
    "likes": 2,
    "comments": 0,
-   "error": "HTTP 400 on 18034174271919537/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AsDluMuGuZnHjoboWNIoJhB\"}}"
+   "error": "HTTP 400 on 18034174271919537/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ajbi-Wb6RIrKWj_Nk73pAhb\"}}"
   },
   {
    "id": "18135507004867000",
@@ -114,7 +114,7 @@
    "link": "https://www.instagram.com/p/DhW-xjrChL_/",
    "likes": 2,
    "comments": 0,
-   "error": "HTTP 400 on 18135507004867000/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AmP8pZ0wXWzYv7jzSXO-8ZB\"}}"
+   "error": "HTTP 400 on 18135507004867000/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Auf-EcsSulf1hPN_FuI2bbh\"}}"
   },
   {
    "id": "18481810489143925",
@@ -124,7 +124,7 @@
    "link": "https://www.instagram.com/p/DhW-rtXChiH/",
    "likes": 3,
    "comments": 0,
-   "error": "HTTP 400 on 18481810489143925/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AwI0UvvT5ol8y7TP3qczcSV\"}}"
+   "error": "HTTP 400 on 18481810489143925/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AAJoZuQAS00eG-Mr0p21OVG\"}}"
   },
   {
    "id": "18185866981429278",
@@ -134,7 +134,7 @@
    "link": "https://www.instagram.com/reel/DhW-lfDSv_a/",
    "likes": 3,
    "comments": 0,
-   "error": "HTTP 400 on 18185866981429278/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AZWB2qS26OQmP8BGvQ7_DJu\"}}"
+   "error": "HTTP 400 on 18185866981429278/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ad7Ih5wQNvxSwrFhRfjztra\"}}"
   },
   {
    "id": "18146151646712658",
@@ -144,7 +144,7 @@
    "link": "https://www.instagram.com/reel/DhW-gEchP9R/",
    "likes": 2,
    "comments": 0,
-   "error": "HTTP 400 on 18146151646712658/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ay7n1f7SjaiAWF1mTgI4Wfy\"}}"
+   "error": "HTTP 400 on 18146151646712658/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AwnvunPP-fA7PPJqq3aSwtq\"}}"
   },
   {
    "id": "17922130749559335",
@@ -154,7 +154,7 @@
    "link": "https://www.instagram.com/p/DhI0W10H5XY/",
    "likes": 2,
    "comments": 0,
-   "error": "HTTP 400 on 17922130749559335/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ASvT-8hzhd1DfIxLvqleiK5\"}}"
+   "error": "HTTP 400 on 17922130749559335/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AI1YzzJuSTk7bgvRiRJ3bE9\"}}"
   },
   {
    "id": "18117821210125266",
@@ -164,7 +164,7 @@
    "link": "https://www.instagram.com/p/DhGPirwEQac/",
    "likes": 3,
    "comments": 0,
-   "error": "HTTP 400 on 18117821210125266/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ABBNb7Z6IqotOpF3a37ekMG\"}}"
+   "error": "HTTP 400 on 18117821210125266/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ANnmoFwoPXnn_8j9mqOtr95\"}}"
   },
   {
    "id": "18113480102349677",
@@ -174,7 +174,7 @@
    "link": "https://www.instagram.com/p/DhDqxBPDod1/",
    "likes": 3,
    "comments": 0,
-   "error": "HTTP 400 on 18113480102349677/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A9sIADraLC1cQSspyXonrtJ\"}}"
+   "error": "HTTP 400 on 18113480102349677/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A1-XGgDdEW_xWB1r6Ken5iC\"}}"
   },
   {
    "id": "18131613775907993",
@@ -184,7 +184,7 @@
    "link": "https://www.instagram.com/reel/DhBGB7_BqMm/",
    "likes": 3,
    "comments": 0,
-   "error": "HTTP 400 on 18131613775907993/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A-9FWx37RsMI5ttYd20uwwF\"}}"
+   "error": "HTTP 400 on 18131613775907993/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AiMFdMkfIxpjdif8dwkRQMU\"}}"
   },
   {
    "id": "18077315354771841",
@@ -194,7 +194,7 @@
    "link": "https://www.instagram.com/reel/Dg-4wtOuESQ/",
    "likes": 3,
    "comments": 0,
-   "error": "HTTP 400 on 18077315354771841/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AQm-bI1MZGQJzenRQQePyT9\"}}"
+   "error": "HTTP 400 on 18077315354771841/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A8-qbYUKFlFhpxlyH2ivMLz\"}}"
   },
   {
    "id": "17916334635577961",
@@ -204,14 +204,14 @@
    "link": "https://www.instagram.com/reel/Dg53Olqhge0/",
    "likes": 6,
    "comments": 0,
-   "error": "HTTP 400 on 17916334635577961/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AVZ2UoMa50Dit7pS7H5xQ9h\"}}"
+   "error": "HTTP 400 on 17916334635577961/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Aqc8n6CWLxwvftAAMbcKfXx\"}}"
   }
  ],
  "stories": [
   {
-   "id": "18032645129947560",
-   "time": "2026-12-31T09:34:04+0000",
-   "error": "HTTP 400 on 18032645129947560/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AhomKXGplZbQrxjqD9C7SzM\"}}"
+   "id": "18053881979832475",
+   "time": "2027-01-01T09:32:26+0000",
+   "error": "HTTP 400 on 18053881979832475/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ay8hKpBLGqgRTuYtVfuRNlo\"}}"
   }
  ]
 }
